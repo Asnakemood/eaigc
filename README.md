@@ -222,6 +222,7 @@ eaigc/
 │   ├── console.php          # 控制台 + 管理后台（?p= 路由）
 │   ├── schema.sql           # 7 张表
 │   └── docs/                # Nginx 示例、接口契约、加固清单、截图
+├── data/                    # 数据集（20,900 文档 + 20,869 短文本 + 2,738 长文 + 20,000 句级）
 ├── deploy/                  # 一键部署脚本
 ├── docs/                    # 架构、算法、API、部署、合规、FAQ
 └── requirements.txt
@@ -234,7 +235,7 @@ eaigc/
 | 代码、特征权重、策略文件 | ✅ | `core_v2/model_v*.json` 均为小型 JSON，可直接审查 |
 | `zhv2` / `env2` 分类器 | ❌ | Apache-2.0，来自 `yuchuantian/AIGC_detector_*`，用脚本下载 |
 | Qwen2.5-0.5B | ❌ | Apache-2.0，用于 PPL 轴，可选 |
-| 训练语料 | ❌ | 含第三方语料，不入库；只用其统计量 `reference_stats.json` |
+| 训练 / 评测数据集 | ✅ | `data/` 共 79,496 条、约 40MB，CC BY-SA 4.0，见 [data/README.md](data/README.md) |
 
 引擎在缺少 A/C 轴时自动降级，仍可用 B 轴出分；`/health` 会显示 `clf_available`、`learner_available`，便于判断当前处于哪种模式。
 
