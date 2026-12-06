@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "使用本项目或其中的数据、模型时，请引用以下条目。"
+title: "E-AIGC: 中文论文 AIGC 检测引擎与平台"
+abstract: "面向中文长文本的 AIGC 参与度检测系统：三轴融合（分类器、结构与文风、困惑度）、长度自适应阈值、章节与句级定位、三页 A4 加密报告，附可自部署的检测平台与 79,496 条公开评测数据。"
+authors:
+  - name: "Asnakemood"
+    website: "https://gitee.com/asnakemood"
+version: 1.1.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://gitee.com/asnakemood/eaigc"
+url: "https://gitee.com/asnakemood/eaigc"
+keywords:
+  - AIGC detection
+  - AI-generated text
+  - Chinese NLP
+  - academic integrity
+  - FastAPI
+  - text classification

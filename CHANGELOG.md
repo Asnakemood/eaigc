@@ -10,6 +10,7 @@
 - **新增 `docs/README.md`** 文档索引，按使用者 / 部署者 / 开发者 / 合规四类导航。
 - 修正 `CoreV2` 忽略 `EAIGC_MODELS_DIR` 的问题，改为优先读环境变量、缺省回退 `engine/models`。
 - 合规文档调整：MIT 不限制用途，反对用途改为「作者不背书」表述，并补全数据与模型的分层许可。
+- 补齐开源协作文件：`CONTRIBUTING.md`、`SECURITY.md`、`CITATION.cff`、`.editorconfig`、`.gitattributes`；README 增加 PR 徽章与文档入口。
 
 ## 2026-12-06 · 数据与模型上线
 

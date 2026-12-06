@@ -7,6 +7,7 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 [![release](https://img.shields.io/badge/release-v1.1.0-2ea44f.svg)](https://gitee.com/asnakemood/eaigc/releases)
 [![python](https://img.shields.io/badge/python-3.12-3776AB.svg)](engine/README.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [![3-axis](https://img.shields.io/badge/3--axis-fusion-6f42c1.svg)](#检测原理)
 [![length-adaptive](https://img.shields.io/badge/length--adaptive-0b7285.svg)](#判定口径)
@@ -350,6 +351,9 @@ Qwen2.5-0.5B（约 988MB）是第三方基座，超出单仓限制，按需从 H
 | [docs/deploy.md](docs/deploy.md) | 生产部署、升级、故障排查 |
 | [docs/compliance.md](docs/compliance.md) | 合规、伦理、免责 |
 | [docs/faq.md](docs/faq.md) | 常见问题 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南、模型改动评测要求、数据红线 |
+| [SECURITY.md](SECURITY.md) | 漏洞报告渠道与支持范围 |
+| [CITATION.cff](CITATION.cff) | 引用元数据（GitHub / Zenodo 可识别） |
 | [Wiki](https://gitee.com/asnakemood/eaigc/wikis) | 原理专题：三轴、阈值、定位、数据、报告 |
 
 ## 许可
@@ -369,6 +373,8 @@ Qwen2.5-0.5B（约 988MB）是第三方基座，超出单仓限制，按需从 H
 Asnakemood. E-AIGC: 中文论文 AIGC 检测引擎与平台. 2026.
 https://gitee.com/asnakemood/eaigc
 ```
+
+引用元数据见 [CITATION.cff](CITATION.cff)。
 
 - 问题与建议：Gitee Issues
 - 安全漏洞：请勿公开提交，走仓库主页邮箱
