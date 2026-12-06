@@ -26,7 +26,7 @@ BRAND = {
     "email": "help@exmc.cn",
 }
 
-# 部署方可覆盖品牌信息；默认保留作者与官方实例署名（CC BY-NC-SA 要求署名）
+# 部署方可覆盖品牌信息；默认保留作者与官方实例署名（MIT 与 Apache-2.0 均要求保留版权声明）
 for _key, _env in (("site", "EAIGC_SITE"), ("verify_url", "EAIGC_VERIFY_URL"),
                    ("lab", "EAIGC_LAB"), ("company", "EAIGC_COMPANY"),
                    ("email", "EAIGC_EMAIL"), ("icp", "EAIGC_ICP")):
