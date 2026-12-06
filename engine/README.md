@@ -27,10 +27,17 @@ engine/
 
 | 目录 | 内容 | 获取 |
 | --- | --- | --- |
-| `models/zhv2` | 中文分类器（约 410MB） | `python scripts/fetch_models.py models` |
-| `models/env2` | 英文分类器（约 500MB） | 同上 |
+| `models/zhv2` | 中文分类器（391MB） | `./scripts/get_models.sh` 或 `python scripts/fetch_models.py models` |
+| `models/env2` | 英文分类器（477MB） | 同上 |
 | `data/lm05` | Qwen2.5-0.5B（约 1GB） | `huggingface-cli download Qwen/Qwen2.5-0.5B --local-dir data/lm05` |
 | `corpus/` | 参考语料（可选，仅缓存缺失时使用） | 自备 `.md` 文本 |
+
+`get_models.sh` 从 Gitee 分片仓库克隆并合并：
+
+- https://gitee.com/asnakemood/eaigc-model-zhv2
+- https://gitee.com/asnakemood/eaigc-model-env2
+
+每个仓库含 40MiB 分片、`install.sh`、`SHA256SUMS` 与模型卡；合并后自动校验完整文件 sha256。
 
 `core_v2/reference_stats.json` 已随仓库提供，正常启动不会重建；只有删除它且 `corpus/` 为空时，参考统计才退化为空（分数会偏保守）。
 

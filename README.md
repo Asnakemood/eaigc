@@ -126,11 +126,26 @@ python3.12 -m venv venv
 ./venv/bin/playwright install chromium && ./venv/bin/playwright install-deps chromium
 ```
 
-分类器权重不随仓库分发（约 870MB），按需下载：
+分类器权重（zhv2 + env2，约 870MB）已完整托管到两个模型仓库，用脚本一键克隆、合并、校验：
+
+```bash
+./scripts/get_models.sh            # 默认装到 engine/models
+./scripts/get_models.sh /path/to/models
+```
+
+等价于手工执行：
+
+```bash
+git clone --depth 1 https://gitee.com/asnakemood/eaigc-model-zhv2.git
+git clone --depth 1 https://gitee.com/asnakemood/eaigc-model-env2.git
+./eaigc-model-zhv2/install.sh models
+./eaigc-model-env2/install.sh models
+```
+
+也可以从 HuggingFace 原始仓库拉取（二选一）：
 
 ```bash
 ./venv/bin/python scripts/fetch_models.py models
-# 输出 models/zhv2、models/env2
 ```
 
 PPL 轴需要 Qwen2.5-0.5B（可选）：
@@ -233,8 +248,8 @@ eaigc/
 | 资产 | 是否入库 | 说明 |
 | --- | --- | --- |
 | 代码、特征权重、策略文件 | ✅ | `core_v2/model_v*.json` 均为小型 JSON，可直接审查 |
-| `zhv2` / `env2` 分类器 | ❌ | Apache-2.0，来自 `yuchuantian/AIGC_detector_*`，用脚本下载 |
-| Qwen2.5-0.5B | ❌ | Apache-2.0，用于 PPL 轴，可选 |
+| `zhv2` / `env2` 分类器 | ✅ 分片镜像 | 完整权重在 [eaigc-model-zhv2](https://gitee.com/asnakemood/eaigc-model-zhv2)（391MB / 10 片）与 [eaigc-model-env2](https://gitee.com/asnakemood/eaigc-model-env2)（477MB / 12 片），`scripts/get_models.sh` 一键合并校验 |
+| Qwen2.5-0.5B | ❌ | Apache-2.0，用于 PPL 轴，可选；954MB 超出 Gitee 单仓限制，按下方命令从 HuggingFace 拉取 |
 | 训练 / 评测数据集 | ✅ | `data/` 共 79,496 条、约 40MB，CC BY-SA 4.0，见 [data/README.md](data/README.md) |
 
 引擎在缺少 A/C 轴时自动降级，仍可用 B 轴出分；`/health` 会显示 `clf_available`、`learner_available`，便于判断当前处于哪种模式。

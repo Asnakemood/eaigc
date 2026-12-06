@@ -62,5 +62,6 @@ A 轴分类器没加载（`models/zhv2`、`models/env2` 缺失）。此时分数
 ## 仓库里有什么数据，没有什么？
 
 - `data/` 已包含完整训练 / 评测数据：20,900 条文档级、20,869 条短文本、2,738 篇长文、20,000 句级样本，以及三轴特征与校准文件，共约 40MB，许可见 `data/LICENSE-DATA.md`（CC BY-SA 4.0）。
-- 模型权重（zhv2 / env2，约 870MB；Qwen2.5-0.5B 约 1GB）受 Gitee 单文件 50MB、单仓库 500MB 限制，不放在 Git 历史里，按 `engine/README.md` 下载。
+- 模型权重（zhv2 391MB、env2 477MB）受 Gitee 单文件 50MB、单仓库 500MB 限制，按 40MiB 分片托管在 `eaigc-model-zhv2` / `eaigc-model-env2` 两个仓库，`engine/scripts/get_models.sh` 可一键克隆、合并、校验。
+- Qwen2.5-0.5B（约 1GB）超出单仓限制，作为可选依赖从 HuggingFace 拉取；不装也能运行（C 轴缺失时降级）。
 - 代码中保留了完整的特征、融合、校准与策略逻辑，以及小型 JSON 权重，足以审查算法。
