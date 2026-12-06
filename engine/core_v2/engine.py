@@ -155,7 +155,10 @@ class SlidingClassifier:
 class CoreV2:
     def __init__(self, engine_dir: Optional[Path] = None, enabled_models: bool = True) -> None:
         self.engine_dir = Path(engine_dir or Path(__file__).resolve().parent.parent)
-        self.clf = SlidingClassifier(self.engine_dir / "models", enabled_models)
+        # 模型目录：优先 EAIGC_MODELS_DIR，缺省为 engine_dir/models
+        models_env = os.environ.get("EAIGC_MODELS_DIR", "").strip()
+        models_dir = Path(models_env) if models_env else (self.engine_dir / "models")
+        self.clf = SlidingClassifier(models_dir, enabled_models)
         cache = self.engine_dir / "core_v2" / "reference_stats.json"
         # 参考语料目录（可选）：用于在缓存缺失时重建文风基线。
         # 用 EAIGC_REF_CORPUS 以 os.pathsep 分隔多个目录；默认取 engine_dir/corpus。
