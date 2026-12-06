@@ -1,0 +1,260 @@
+{# ============================================================
+   coreV2 AIGC 检测报告 · 打印模板（A4 / 3 页式）
+   渲染方式：render_report.py 注入 sample_report.json → HTML → PDF
+   结构：第 1 页 结果页 + 第 2 页起 正文标注页
+   颜色：红(≥70%) 橙(60~70%) 紫(50~60%) 黑(<50%) 灰(不予检测)
+   ============================================================ #}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }} · AIGC 检测报告</title>
+<style>
+  @page { size: A4; margin: 26mm 24mm 18mm 24mm; }
+
+  :root{
+    --ink:#1a1a1a; --gray:#9a9a9a; --rule:#8c8c8c;
+    --red:#d0021b; --orange:#e07a10; --purple:#7b4ea3;
+    --brand:#0b3d91;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Noto Serif CJK SC","Songti SC",serif;
+    font-size:10.5pt; line-height:1.86; color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 第 1 页：结果页 ---------- */
+  .cover{ page-break-after:always; }
+
+  .title-block{ margin:1mm 0 3.5mm; text-align:center; }
+  .title-main{ font-size:19.5pt; letter-spacing:.4pt; line-height:1.35; }
+  .title-sub{ font-size:15.5pt; letter-spacing:2pt; margin-top:1.5mm; color:#111; }
+
+  .headline{ margin-bottom:3.4mm; }
+  .headline .big{
+    font-size:11pt; line-height:1.55;
+  }
+  .headline .big strong{ font-weight:700; }
+  .headline .verdict{
+    margin-top:1.6mm; font-size:9.4pt; color:#42393a;
+    padding-left:2.2mm; border-left:2pt solid var(--red);
+  }
+  .headline .verdict b{ font-weight:700; }
+
+  /* 指标行：标签固定 62mm，数值对齐 */
+  .kv{ display:flex; align-items:baseline; }
+  .kv .k{ width:62mm; flex:none; }
+  .kv .v{ flex:1; }
+  .kv .v .num{ font-feature-settings:"tnum"; }
+
+  .ratio-table{ margin:3mm 0 4mm; }
+  .ratio-table .kv{ line-height:1.5; margin-bottom:.8mm; }
+
+  .meta{ margin-bottom:4mm; }
+  .meta .row{ display:flex; line-height:1.38; }
+  .meta .k{ width:26mm; flex:none; }
+  .meta .v{ flex:1; word-break:break-all; }
+
+  /* ---------- 分布图 ---------- */
+  .chart-wrap{ margin:3mm 0 3mm; }
+  .chart-title{ font-size:11pt; margin-bottom:3mm; }
+  .chart{
+    display:flex; align-items:flex-end; gap:0;
+    height:18mm; position:relative; padding-left:9mm;
+    border-bottom:1px solid #b5b5b5;
+  }
+  .grid-line{
+    position:absolute; left:9mm; right:0; border-top:.5pt dashed #dedede;
+  }
+  .yaxis{ position:absolute; left:0; top:0; bottom:0; width:9mm; }
+  .yaxis span{ position:absolute; left:0; font-size:5.6pt; color:#666; }
+  .col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+  .col .val{ font-size:5.4pt; color:#555; margin-bottom:.6mm; }
+  .col .bar{ width:58%; min-height:1pt; }
+  .xaxis{ display:flex; padding-left:9mm; margin-top:1mm; }
+  .xaxis .t{ flex:1; text-align:center; font-size:5.6pt; color:#666; }
+
+  .bar.high{ background:var(--red); }
+  .bar.mid{ background:var(--orange); }
+  .bar.light{ background:var(--purple); }
+  .bar.black{ background:#2b2b2b; }
+
+  /* ---------- 图例 ---------- */
+  .legend{ margin:3.5mm 0 3mm; }
+  .legend .h{ font-size:11pt; margin-bottom:2.5mm; }
+  .legend .item{ display:flex; align-items:center; margin-bottom:.7mm; font-size:10.2pt; }
+  .legend .sw{ width:3.2mm; height:3.2mm; flex:none; margin-right:3mm; border-radius:.4mm; }
+
+  /* ---------- 注释 ---------- */
+  .notes{ font-size:9pt; line-height:1.42; color:#333; margin-top:2.5mm; }
+  .notes p{ margin:0 0 1.2mm; }
+  .formula{ margin-top:2mm; }
+  .formula .eq{ font-size:9.6pt; }
+
+  /* ---------- 正文标注页 ---------- */
+  .body-page{ }
+  .doc-title{
+    font-size:11.5pt; color:var(--gray); margin:0 0 3mm;
+  }
+  .para{ text-indent:2em; text-align:justify; text-justify:inter-ideograph; margin-bottom:1.4mm; }
+  .para.head{ text-indent:0; font-weight:700; margin:2.6mm 0 1mm; }
+  .para.note{ text-indent:0; color:var(--gray); font-size:9.6pt; margin-top:3mm; }
+  .refh{ margin-top:4mm; font-size:11pt; }
+  .ref{ text-indent:0; color:var(--gray); font-size:9.8pt; line-height:1.6; margin-bottom:.8mm; }
+
+  .sc{
+    font-size:4.4pt; vertical-align:super; line-height:1;
+    margin:0 .5mm 0 .1mm; letter-spacing:.1pt;
+    font-family:"Noto Sans CJK SC",sans-serif; font-weight:500;
+  }
+  .sc.high{ color:var(--red); }
+  .sc.mid{ color:var(--orange); }
+  .sc.light{ color:var(--purple); }
+  .lv-high{ background:rgba(208,2,27,.13); text-decoration:underline; text-decoration-color:var(--red); text-decoration-thickness:.6pt; text-underline-offset:2.2pt; }
+  .lv-mid{ background:rgba(224,122,16,.15); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:.6pt; text-underline-offset:2.2pt; }
+  .lv-light{ background:rgba(123,78,163,.14); text-decoration:underline; text-decoration-color:var(--purple); text-decoration-thickness:.6pt; text-underline-offset:2.2pt; }
+  .lv-black{ }
+  .lv-gray{ color:var(--gray); }
+
+  .notes{ page-break-inside:avoid; }
+
+  /* ---------- 参数页尾 ---------- */
+  .engine{
+    margin-top:8mm; padding-top:3mm; border-top:1px solid #d8d8d8;
+    font-size:9pt; line-height:1.6; color:#333;
+  }
+  .engine .h{ font-size:9.6pt; margin-bottom:1.5mm; }
+  .engine .row{ display:flex; }
+  .engine .k{ width:22mm; flex:none; color:#555; }
+  .engine .v{ flex:1; }
+  .colophon{
+    margin-top:3mm; padding-top:2mm; border-top:.5pt solid #e2e2e2;
+    font-size:8.2pt; line-height:1.55; color:#8a8a8a;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 第 1 页 ============ -->
+<section class="cover">
+  <div class="title-block">
+    <div class="title-main">{{ brand.name }} 文字来源检测报告</div>
+    <div class="title-sub">简明打印版</div>
+  </div>
+
+  <div class="headline">
+    <div class="big">文档判定分（coreV2 融合）：<strong>{{ scores.overall }} 分</strong></div>
+    <div class="big">加权疑似度（按句字数）：<strong>{{ scores.weighted }} 分</strong></div>
+    <div class="verdict">判定档位：<b>{{ doc.verdict }}</b>　·　{{ doc.length_band }}档　·　参考线 {{ doc.ref_line }} 分　·　{{ doc.verdict_note }}</div>
+  </div>
+
+  <div class="ratio-table">
+    <div class="kv"><div class="k">高度疑似 AIGC 占全文比：</div><div class="v num">{{ scores.high_pct }}%</div></div>
+    <div class="kv"><div class="k">中度疑似 AIGC 占全文比：</div><div class="v num">{{ scores.mid_pct }}%</div></div>
+    <div class="kv"><div class="k">轻度疑似 AIGC 占全文比：</div><div class="v num">{{ scores.light_pct }}%</div></div>
+    <div class="kv"><div class="k">不予检测文字占比：</div><div class="v num">{{ scores.skipped_pct }}%</div></div>
+  </div>
+
+  <div class="meta">
+    <div class="row"><div class="k">检测版本：</div><div class="v">{{ doc.version }}（{{ doc.lang }}）</div></div>
+    <div class="row"><div class="k">报告编号：</div><div class="v">{{ doc.report_id }}</div></div>
+    <div class="row"><div class="k">文本标题：</div><div class="v">{{ doc.title }}</div></div>
+    <div class="row"><div class="k">提交者：</div><div class="v">{{ doc.author }}</div></div>
+    <div class="row"><div class="k">字数：</div><div class="v num">{{ doc.words }}</div></div>
+    <div class="row"><div class="k">段落个数：</div><div class="v num">{{ doc.paragraphs }}</div></div>
+    <div class="row"><div class="k">句子个数：</div><div class="v num">{{ doc.sentences }}</div></div>
+    <div class="row"><div class="k">片段个数：</div><div class="v num">{{ doc.segments }}</div></div>
+    <div class="row"><div class="k">提交时间：</div><div class="v num">{{ doc.submitted_at }}</div></div>
+    <div class="row"><div class="k">查询真伪：</div><div class="v">{{ brand.verify_url }}</div></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">片段疑似度分布图：</div>
+    <div class="chart">
+      <div class="yaxis"><span style="top:-1.4mm">100%</span><span style="bottom:-.6mm">0%</span></div>
+      <div class="grid-line" style="top:0"></div>
+      <div class="grid-line" style="top:50%"></div>
+      {% for s in segments %}
+      <div class="col">
+        <div class="val">{{ '%.0f'|format(s.score) }}</div>
+        <div class="bar {{ s.level }}" style="height:{{ s.score }}%"></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="xaxis">
+      {% for s in segments %}<div class="t">{{ s.i }}</div>{% endfor %}
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="h">正文中片段的不同颜色表示不同的疑似度范围</div>
+    <div class="item"><span class="sw" style="background:var(--red)"></span>红色：疑似度 70 分以上（高度疑似，接近或超过本档参考线）</div>
+    <div class="item"><span class="sw" style="background:var(--orange)"></span>橙色：疑似度 60~70 分（中度疑似）</div>
+    <div class="item"><span class="sw" style="background:var(--purple)"></span>紫色：疑似度 50~60 分（轻度疑似）</div>
+    <div class="item"><span class="sw" style="background:#2b2b2b"></span>黑色：疑似度 50 分以下</div>
+    <div class="item"><span class="sw" style="background:var(--gray)"></span>灰色：标题、参考文献与 15 字以内残句等不参与判定的文字</div>
+  </div>
+
+  <div class="notes">
+    <p>注：输出为疑似度，不是判决书。分数高出参考线一大截判为“像 AI”，在参考线附近判为“说不准，需要人看”，明显低于参考线判为“像人写”。判定线随文本长度变化，请看上面的档位与参考线。</p>
+    <p>加权计算公式：（片段1疑似度 + 片段2疑似度 + … + 片段n疑似度）/ n，仅对参与判定的片段按字数加权。</p>
+    <p>疑似度范围 0~100 分，不予检测文字不计入加权；300 字以内文本只作提示，不给判定档位。</p>
+  </div>
+</section>
+
+<!-- ============ 第 2 页起：正文标注 ============ -->
+<section class="body-page">
+  {% for item in body %}
+    {% if item.kind == 'title' %}
+  <div class="doc-title">{{ item.runs[0].text }}</div>
+    {% elif item.kind == 'head' %}
+  <p class="para head">
+      {%- for r in item.runs -%}
+        {%- if r.score is none -%}
+          <span class="lv-gray">{{ r.text }}</span>
+        {%- elif r.level == 'black' -%}
+          <span class="lv-black">{{ r.text }}</span>
+        {%- else -%}
+          <span class="mark lv-{{ r.level }}"><sup class="sc {{ r.level }}">{{ '%.0f'|format(r.score) }}</sup>{{ r.text }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+  </p>
+    {% elif item.kind == 'note' %}
+  <p class="para note">{{ item.runs[0].text }}</p>
+    {% elif item.kind == 'para' %}
+  <p class="para">
+      {%- for r in item.runs -%}
+        {%- if r.score is none -%}
+          <span class="lv-gray">{{ r.text }}</span>
+        {%- elif r.level == 'black' -%}
+          <span class="lv-black">{{ r.text }}</span>
+        {%- else -%}
+          <span class="mark lv-{{ r.level }}"><sup class="sc {{ r.level }}">{{ '%.0f'|format(r.score) }}</sup>{{ r.text }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+  </p>
+    {% elif item.kind == 'refh' %}
+  <div class="refh">{{ item.runs[0].text }}</div>
+    {% elif item.kind == 'ref' %}
+  <div class="ref">{{ item.runs[0].text }}</div>
+    {% endif %}
+  {% endfor %}
+
+  <div class="engine">
+    <div class="h">检测引擎与参数</div>
+    <div class="row"><div class="k">引擎版本</div><div class="v">{{ engine.model }}</div></div>
+    <div class="row"><div class="k">切片方式</div><div class="v">{{ engine.window }}</div></div>
+    <div class="row"><div class="k">判定参考线</div><div class="v">{{ engine.thresholds }}</div></div>
+    <div class="row"><div class="k">判定置信度</div><div class="v">{{ '%.2f'|format(engine.confidence) }}</div></div>
+    <div class="row"><div class="k">判定依据</div><div class="v">{{ engine.basis }}</div></div>
+    <div class="row"><div class="k">不参与判定</div><div class="v">{{ engine.fallback }}</div></div>
+    <div class="row"><div class="k">结果说明</div><div class="v">{{ notice }}</div></div>
+    <div class="colophon">{{ brand.lab }}　·　{{ brand.company }}　·　{{ brand.icp }}　·　{{ brand.email }}　·　报告导出：{{ doc.exports }}</div>
+  </div>
+</section>
+
+</body>
+</html>

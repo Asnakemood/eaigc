@@ -1,0 +1,58 @@
+# 文鉴检测 / E-AIGC 单文件版 · Nginx 参考配置
+# 单文件部署：Web 根即站点目录，目录内只有 console.php 一个可执行入口。
+# uploads/logs 与 .env 位于 Web 根内，必须用下面的 deny 规则封死（程序另会自动写 .htaccess 供 Apache 使用）。
+# 修改后 nginx -t && systemctl reload nginx；PHP-FPM 升级后 systemctl restart php8.2-fpm。
+
+server {
+    listen 443 ssl http2;
+    server_name example.com;                      # 换成你的域名
+
+    ssl_certificate     /etc/nginx/ssl/example.com.pem;
+    ssl_certificate_key /etc/nginx/ssl/example.com.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    root /var/www/wenjian;                        # console.php 所在目录
+    index console.php;
+
+    client_max_body_size 12m;                     # 文档 10MB + 表单余量
+
+    # ---- 敏感文件与目录：默认拒绝 ----
+    location ~ /\. { deny all; }                  # .env / .htaccess / .git 等
+    location = /install.php { deny all; }         # 安装完成后启用此规则（或直接删除 install.php）
+    location = /install.lock { deny all; }
+    location ~* \.(sql|md|log|lock|json|ini|sh)$ { deny all; }
+    location ^~ /uploads/ { deny all; }           # 上传文件一律经 console.php?p=avatar 受控输出
+    location ^~ /logs/    { deny all; }
+    location ^~ /docs/    { deny all; }
+
+    # ---- 唯一 PHP 入口：只允许 console.php 执行 ----
+    location = /console.php {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root/console.php;
+        fastcgi_param HTTPS on;
+        fastcgi_read_timeout 60s;
+    }
+    # 其余任何 .php 路径一律拒绝（防上传目录 getshell / 旁路脚本）
+    location ~ \.php$ { deny all; }
+
+    # ---- 所有请求交给单文件路由 ----
+    location / {
+        try_files $uri /console.php?$query_string;
+    }
+
+    # 安全响应头（应用内已发送 CSP 等，这里补充传输层）
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+}
+
+server {
+    listen 80;
+    server_name example.com;
+    return 301 https://$host$request_uri;
+}
+
+# crontab（队列维护，等价于独立 cron 脚本，功能仍在 console.php 内）：
+# * * * * * php8.2 /var/www/wenjian/console.php cron >> /var/www/wenjian/logs/cron.log 2>&1

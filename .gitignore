@@ -1,0 +1,32 @@
+# 配置与密钥
+.env
+*.pem
+*.key
+certs/
+
+# 模型权重（体积大，按 docs/engine.md 单独下载）
+engine/models/
+engine/data/
+engine/corpus/
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 运行产物
+storage/
+logs/
+uploads/
+*.log
+report_cache/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
