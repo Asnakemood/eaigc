@@ -1,20 +1,37 @@
-# E-AIGC · 中文论文 AIGC 检测引擎与平台
+# E-AIGC
+
+**中文论文 AIGC 检测引擎与平台**
+
+[![star](https://gitee.com/asnakemood/eaigc/badge/star.svg?theme=dark)](https://gitee.com/asnakemood/eaigc/stargazers)
+[![fork](https://gitee.com/asnakemood/eaigc/badge/fork.svg?theme=dark)](https://gitee.com/asnakemood/eaigc/members)
+[![license: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![release](https://img.shields.io/badge/release-v1.1.0-2ea44f.svg)](https://gitee.com/asnakemood/eaigc/releases)
+[![python](https://img.shields.io/badge/python-3.12-3776AB.svg)](engine/README.md)
+
+[![3-axis](https://img.shields.io/badge/3--axis-fusion-6f42c1.svg)](#检测原理)
+[![length-adaptive](https://img.shields.io/badge/length--adaptive-0b7285.svg)](#判定口径)
+[![chapter & sentence](https://img.shields.io/badge/chapter%20%26%20sentence-1c7ed6.svg)](#功能一览)
+[![A4 AES-256](https://img.shields.io/badge/A4%20%C2%B7%20AES--256-d9480f.svg)](#功能一览)
+[![CPU only](https://img.shields.io/badge/CPU--only-555.svg)](#性能与容量)
+[![wiki](https://img.shields.io/badge/docs-wiki-8e44ad.svg)](https://gitee.com/asnakemood/eaigc/wikis)
 
 > 三轴融合 · 长度自适应阈值 · 章节 / 句级定位 · 三页 A4 加密报告
 
-[![star](https://gitee.com/asnakemood/eaigc/badge/star.svg?theme=dark)](https://gitee.com/asnakemood/eaigc/stargazers)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![python](https://img.shields.io/badge/python-3.12-3776AB.svg)](engine/README.md)
-[![php](https://img.shields.io/badge/php-8.2-777BB4.svg)](site/README.md)
+输入一篇论文、作业或稿件，输出 **0–100 疑似度**、按长度自适应的判定档位、可疑章节与句子，以及可直接交付的三页 A4 加密报告。
 
-面向中文长文本（兼顾英文）的 AI 生成内容参与度检测系统。输入一篇论文、作业或稿件，输出 0–100 的疑似度、按长度自适应的判定档位、可疑章节与句子，以及可交付的 PDF 报告。
+面向学校、期刊与内容平台的**人工复核**场景：先把最值得看的段落排到前面，而不是替代人下结论。
 
-仓库包含两半：
+| 三轴融合 | 长度自适应 | 章节 / 句级定位 | 三页加密报告 |
+| :---: | :---: | :---: | :---: |
+| 分类器 + 文风 + 困惑度 | 88 / 84 / 70 / 46 四档阈值 | 精确到段落与句子 | A4 · AES-256 · 可核验编号 |
 
-- **检测引擎**：Python 3.12 + FastAPI，Core v1.4 内核，CPU 可运行；
-- **检测平台**：PHP 8.2 + MySQL 8.0 单文件应用，含登录、任务队列、报告、工单与后台。
+仓库包含两部分：
+
+- **检测引擎**：Core v1.4，三轴融合，CPU 可运行，提供 HTTP 接口；
+- **检测平台**：可自部署的 Web 端，含登录、任务队列、报告、工单与后台。
 
 ![首页](site/docs/assets/01-home.png)
+
 
 ## 目录
 
@@ -246,7 +263,7 @@ eaigc/
 │   ├── report_v2.py         # 三页 A4 报告（Jinja2 → Chromium → AES-256）
 │   ├── legacy/              # v1 六信号引擎（参考实现）
 │   └── scripts/             # 模型下载 / 分片合并
-├── site/                    # PHP 8.2 平台（单文件应用）
+├── site/                    # 检测平台（Web 端，单文件应用）
 │   ├── index.php            # 首页
 │   ├── console.php          # 控制台 + 后台（?p= 路由）
 │   ├── schema.sql           # 7 张表
