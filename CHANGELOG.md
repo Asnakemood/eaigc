@@ -2,6 +2,12 @@
 
 遵循语义化版本：`主版本.次版本.修订号`。日期为北京时间。
 
+## 2026-12-28 · GitHub 主仓上线
+
+- **GitHub 开源**：主仓迁至 [Asnakemood/eaigc](https://github.com/Asnakemood/eaigc)（公开、MIT），Gitee 保留为同步镜像；模型权重仓库 `eaigc-model-zhv2`、`eaigc-model-env2` 与 9 页原理 Wiki 同步上线。
+- README 徽章改为 GitHub 星标 / Fork 统计，新增 Gitee 镜像标识与托管说明；`CITATION.cff`、`NOTICE.md`、`SECURITY.md`、`data/`、`docs/`、`engine/README.md` 内链接统一指向 GitHub 主仓。
+- `engine/scripts/get_models.sh` 改为 GitHub 优先、Gitee 镜像自动回退。
+
 ## 2026-12-06 · v1.1.0 许可调整与文档重写
 
 - **许可改为 MIT**：代码可自由使用、修改、分发、商用与私有部署，仅需保留版权与许可声明；`NOTICE.md` 重写为第三方资产说明（模型 Apache-2.0、数据 CC BY-SA 4.0）。

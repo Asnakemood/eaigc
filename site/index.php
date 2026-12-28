@@ -16,7 +16,8 @@ declare(strict_types=1);
 // ---- 站点配置 ----
 $SITE = [
     'name'    => 'E-AIGC',
-    'gitee'   => 'https://gitee.com/asnakemood/e-aigc',
+    'github'  => 'https://github.com/Asnakemood/eaigc',
+    'gitee'   => 'https://gitee.com/asnakemood/eaigc',
     'company' => '崇阳恒东洋教育科技有限公司',
     'lab'     => '陕西极码云教育科技工作室人工智能实验室',
     'email'   => 'help@exmc.cn',
@@ -813,11 +814,9 @@ a.logo-box:hover{border-color:var(--primary);box-shadow:var(--e1);transform:tran
           </svg>
           控制台
         </a>
-        <a class="icon-btn" href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer" aria-label="在 Gitee 打开开源仓库">
+        <a class="icon-btn" href="<?= e($SITE['github']) ?>" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 打开开源仓库">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M15.6 9.6A4.4 4.4 0 1 0 15.6 14.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M15.6 12.6h-2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.61.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" fill="currentColor"/>
           </svg>
         </a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button"
@@ -833,7 +832,7 @@ a.logo-box:hover{border-color:var(--primary);box-shadow:var(--e1);transform:tran
     <a href="research.php">研究成果</a>
     <a href="about.php">关于</a>
     <a href="console.php">检测控制台</a>
-    <a href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer">Gitee 开源仓库</a>
+    <a href="<?= e($SITE['github']) ?>" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
   </nav>
 </header>
 
@@ -1275,7 +1274,7 @@ a.logo-box:hover{border-color:var(--primary);box-shadow:var(--e1);transform:tran
           </div>
           <p>
             检测能力搭在 Apache-2.0、MIT、BSD-3 许可的开源组件上，版权与许可文本都保留着；我们自己的代码也以 MIT 公开。
-            如果你发现我们判错了，直接把例子发到仓库里，<a href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer">Gitee 仓库</a>和邮箱都收。
+            如果你发现我们判错了，直接把例子发到仓库里，<a href="<?= e($SITE['github']) ?>" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>（或 <a href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>）和邮箱都收。
           </p>
         </div>
       </article>
@@ -1368,7 +1367,8 @@ a.logo-box:hover{border-color:var(--primary);box-shadow:var(--e1);transform:tran
         <div class="footer-col">
           <p class="f-label">联系我们</p>
           <p><a class="f-value" href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></p>
-          <p><a class="f-value" href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer">Gitee 开源仓库</a></p>
+          <p><a class="f-value" href="<?= e($SITE['github']) ?>" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a></p>
+          <p><a class="f-value" href="<?= e($SITE['gitee']) ?>" target="_blank" rel="noopener noreferrer">Gitee 镜像仓库</a></p>
         </div>
       </div>
 

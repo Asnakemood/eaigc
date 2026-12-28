@@ -2,10 +2,11 @@
 
 **中文论文 AIGC 检测引擎与平台**
 
-[![star](https://gitee.com/asnakemood/eaigc/badge/star.svg?theme=dark)](https://gitee.com/asnakemood/eaigc/stargazers)
-[![fork](https://gitee.com/asnakemood/eaigc/badge/fork.svg?theme=dark)](https://gitee.com/asnakemood/eaigc/members)
+[![GitHub stars](https://img.shields.io/github/stars/Asnakemood/eaigc?style=social)](https://github.com/Asnakemood/eaigc/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Asnakemood/eaigc?style=social)](https://github.com/Asnakemood/eaigc/forks)
+[![Gitee mirror](https://img.shields.io/badge/mirror-Gitee-c71d23.svg)](https://gitee.com/asnakemood/eaigc)
 [![license: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
-[![release](https://img.shields.io/badge/release-v1.1.0-2ea44f.svg)](https://gitee.com/asnakemood/eaigc/releases)
+[![release](https://img.shields.io/badge/release-v1.1.0-2ea44f.svg)](https://github.com/Asnakemood/eaigc/releases)
 [![python](https://img.shields.io/badge/python-3.12-3776AB.svg)](engine/README.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -14,9 +15,11 @@
 [![chapter & sentence](https://img.shields.io/badge/chapter%20%26%20sentence-1c7ed6.svg)](#功能一览)
 [![A4 AES-256](https://img.shields.io/badge/A4%20%C2%B7%20AES--256-d9480f.svg)](#功能一览)
 [![CPU only](https://img.shields.io/badge/CPU--only-555.svg)](#性能与容量)
-[![wiki](https://img.shields.io/badge/docs-wiki-8e44ad.svg)](https://gitee.com/asnakemood/eaigc/wikis)
+[![wiki](https://img.shields.io/badge/docs-wiki-8e44ad.svg)](https://github.com/Asnakemood/eaigc/wiki)
 
 > 三轴融合 · 长度自适应阈值 · 章节 / 句级定位 · 三页 A4 加密报告
+>
+> **托管**：GitHub 主仓 · [Gitee 镜像同步](https://gitee.com/asnakemood/eaigc)（代码、数据、模型、Wiki 双端一致）
 
 输入一篇论文、作业或稿件，输出 **0–100 疑似度**、按长度自适应的判定档位、可疑章节与句子，以及可直接交付的三页 A4 加密报告。
 
@@ -92,10 +95,10 @@ E-AIGC 把「像 AI」拆成三个可解释的轴，再按文本长度决定判�
 
 三轴经校准模型融合，再由策略层按长度给阈值。完整推导、公式与调参入口见 Wiki：
 
-- [检测原理总览](https://gitee.com/asnakemood/eaigc/wikis/Principles)
-- [三轴融合](https://gitee.com/asnakemood/eaigc/wikis/Three-Axis)
-- [长度分档阈值](https://gitee.com/asnakemood/eaigc/wikis/Thresholds)
-- [章节与句级定位](https://gitee.com/asnakemood/eaigc/wikis/Localization)
+- [检测原理总览](https://github.com/Asnakemood/eaigc/wiki/Principles)
+- [三轴融合](https://github.com/Asnakemood/eaigc/wiki/Three-Axis)
+- [长度分档阈值](https://github.com/Asnakemood/eaigc/wiki/Thresholds)
+- [章节与句级定位](https://github.com/Asnakemood/eaigc/wiki/Localization)
 
 ## 判定口径
 
@@ -133,7 +136,7 @@ E-AIGC 把「像 AI」拆成三个可解释的轴，再按文本长度决定判�
 ### 方式一：只跑引擎
 
 ```bash
-git clone https://gitee.com/asnakemood/eaigc.git
+git clone https://github.com/Asnakemood/eaigc.git
 cd eaigc/engine
 
 python3.12 -m venv venv
@@ -298,8 +301,8 @@ Gitee 个人版限制单文件 50MB、单仓库 500MB，LFS 只对付费企业�
 
 | 仓库 | 内容 | 体积 |
 | --- | --- | --- |
-| [eaigc-model-zhv2](https://gitee.com/asnakemood/eaigc-model-zhv2) | 中文 A 轴（chinese-roberta-wwm-ext） | 391MB / 10 片 |
-| [eaigc-model-env2](https://gitee.com/asnakemood/eaigc-model-env2) | 英文 / 通用（roberta-base） | 477MB / 12 片 |
+| [eaigc-model-zhv2](https://github.com/Asnakemood/eaigc-model-zhv2) | 中文 A 轴（chinese-roberta-wwm-ext） | 391MB / 10 片 |
+| [eaigc-model-env2](https://github.com/Asnakemood/eaigc-model-env2) | 英文 / 通用（roberta-base） | 477MB / 12 片 |
 
 ```bash
 cd engine && ./scripts/get_models.sh          # 克隆 + 合并 + sha256 校验
@@ -354,7 +357,7 @@ Qwen2.5-0.5B（约 988MB）是第三方基座，超出单仓限制，按需从 H
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南、模型改动评测要求、数据红线 |
 | [SECURITY.md](SECURITY.md) | 漏洞报告渠道与支持范围 |
 | [CITATION.cff](CITATION.cff) | 引用元数据（GitHub / Zenodo 可识别） |
-| [Wiki](https://gitee.com/asnakemood/eaigc/wikis) | 原理专题：三轴、阈值、定位、数据、报告 |
+| [Wiki](https://github.com/Asnakemood/eaigc/wiki) | 原理专题：三轴、阈值、定位、数据、报告 |
 
 ## 许可
 
@@ -371,12 +374,12 @@ Qwen2.5-0.5B（约 988MB）是第三方基座，超出单仓限制，按需从 H
 
 ```text
 Asnakemood. E-AIGC: 中文论文 AIGC 检测引擎与平台. 2026.
-https://gitee.com/asnakemood/eaigc
+https://github.com/Asnakemood/eaigc
 ```
 
 引用元数据见 [CITATION.cff](CITATION.cff)。
 
-- 问题与建议：Gitee Issues
+- 问题与建议：[GitHub Issues](https://github.com/Asnakemood/eaigc/issues)（或 [Gitee Issues](https://gitee.com/asnakemood/eaigc/issues) 镜像）
 - 安全漏洞：请勿公开提交，走仓库主页邮箱
 - 商用与定制：可直接使用（MIT），无需另行授权；如需技术支持可在 Issue 留言
 

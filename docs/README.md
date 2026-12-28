@@ -9,7 +9,7 @@
 | [README](../README.md) | 完整说明：功能、原理概要、判定口径、快速开始、接口、配置、局限、许可 |
 | [docs/faq.md](faq.md) | 常见问题：准确率、能否作处分依据、如何接自己的模型 |
 | [docs/api.md](api.md) | 引擎 HTTP 接口字段与错误码 |
-| [Wiki](https://gitee.com/asnakemood/eaigc/wikis) | 原理专题，比 docs 更细，含公式与推导 |
+| [Wiki](https://github.com/Asnakemood/eaigc/wiki) | 原理专题，比 docs 更细，含公式与推导 |
 
 ## 部署者
 

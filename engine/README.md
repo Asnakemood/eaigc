@@ -34,8 +34,8 @@ engine/
 
 `get_models.sh` 从 Gitee 分片仓库克隆并合并：
 
-- https://gitee.com/asnakemood/eaigc-model-zhv2
-- https://gitee.com/asnakemood/eaigc-model-env2
+- https://github.com/Asnakemood/eaigc-model-zhv2
+- https://github.com/Asnakemood/eaigc-model-env2
 
 每个仓库含 40MiB 分片、`install.sh`、`SHA256SUMS` 与模型卡；合并后自动校验完整文件 sha256。
 

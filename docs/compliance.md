@@ -62,4 +62,4 @@ E-AIGC 是**辅助审阅工具**，输出的是统计意义上的「AI 参与可
 
 在论文、课程报告或产品文档中引用本项目时，建议注明：
 
-> 使用 E-AIGC（Asnakemood, 2026, https://gitee.com/asnakemood/eaigc）进行 AI 参与度辅助检测，检测结果仅用于人工复核，不作为学术不端认定依据。
+> 使用 E-AIGC（Asnakemood, 2026, https://github.com/Asnakemood/eaigc）进行 AI 参与度辅助检测，检测结果仅用于人工复核，不作为学术不端认定依据。

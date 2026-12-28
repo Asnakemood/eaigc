@@ -97,5 +97,5 @@ cd engine && python -m core_v2.stack    # 需要 numpy / scikit-learn
 ## 六、引用
 
 ```text
-E-AIGC Dataset v1.4 (2026). Asnakemood. https://gitee.com/asnakemood/eaigc
+E-AIGC Dataset v1.4 (2026). Asnakemood. https://github.com/Asnakemood/eaigc
 ```

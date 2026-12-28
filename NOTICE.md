@@ -12,8 +12,8 @@
 
 | 模型 | 位置 | 许可 | 来源 |
 | --- | --- | --- | --- |
-| zhv2 | [eaigc-model-zhv2](https://gitee.com/asnakemood/eaigc-model-zhv2) | Apache-2.0 | `yuchuantian/AIGC_detector_zhv2` |
-| env2 | [eaigc-model-env2](https://gitee.com/asnakemood/eaigc-model-env2) | Apache-2.0 | `yuchuantian/AIGC_detector_env2` |
+| zhv2 | [eaigc-model-zhv2](https://github.com/Asnakemood/eaigc-model-zhv2) | Apache-2.0 | `yuchuantian/AIGC_detector_zhv2` |
+| env2 | [eaigc-model-env2](https://github.com/Asnakemood/eaigc-model-env2) | Apache-2.0 | `yuchuantian/AIGC_detector_env2` |
 | Qwen2.5-0.5B | 不随仓库分发 | Apache-2.0 | 阿里巴巴通义千问团队 |
 
 模型权重版权归原作者，本仓库仅做镜像与分片打包。商用或再分发时请保留其许可与版权声明。

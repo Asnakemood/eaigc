@@ -14,7 +14,7 @@
 请通过以下任一渠道私下联系维护者：
 
 - 邮箱：`help@exmc.cn`，标题注明 `[SECURITY]`；
-- Gitee 私信：[@asnakemood](https://gitee.com/asnakemood)。
+- Gitee 私信：[@asnakemood](https://github.com/Asnakemood)。
 
 建议附：受影响版本、复现步骤、影响面、你希望的披露时间。我们会在 48 小时内确认收到，修复后与你协商披露。
 

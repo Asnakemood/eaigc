@@ -6,7 +6,7 @@
 
 除特别标注外，`data/` 下的文本数据按 **CC BY-SA 4.0**（署名—相同方式共享 4.0 国际）提供：
 
-- 署名：注明「E-AIGC Dataset v1.4, Asnakemood, https://gitee.com/asnakemood/eaigc」；
+- 署名：注明「E-AIGC Dataset v1.4, Asnakemood, https://github.com/Asnakemood/eaigc」；
 - 相同方式共享：分发修改后的数据集，须以 CC BY-SA 4.0 或兼容许可发布；
 - 允许商业使用（数据部分），但不得移除署名。
 
